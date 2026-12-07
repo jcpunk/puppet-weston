@@ -275,7 +275,7 @@ class weston::vnc_server (
       mode  => $vnc_polkit_file_mode,
     }
 
-    concat::fragment { 'polkit_header':
+    concat::fragment { 'weston_polkit_header':
       target  => $vnc_polkit_file,
       content => "/* THIS FILE IS MANAGED BY PUPPET */\n",
       order   => '01',

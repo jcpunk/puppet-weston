@@ -81,7 +81,7 @@ describe 'weston::vnc_server' do
             .with_mode('0644')
         }
         it {
-          is_expected.to contain_concat__fragment('polkit_header')
+          is_expected.to contain_concat__fragment('weston_polkit_header')
         }
       end
 
