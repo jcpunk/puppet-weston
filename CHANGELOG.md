@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-## Release 0.7.0
+## Release 0.7.2
+
+**Bugfix**
+
+* modernize /usr/libexec/weston-vnc and use shellcheck
+
+## Release 0.7.1
 
 **Bugfix**
 

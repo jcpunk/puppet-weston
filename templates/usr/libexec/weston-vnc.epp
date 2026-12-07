@@ -20,10 +20,13 @@ GETOPT_OUTPUT=$(getopt -o '' --long port: -n "$0" -- "$@") || usage
 eval set -- "${GETOPT_OUTPUT}"
 
 PORT=""
-if [[ "$1" == "--port" ]]; then
-    PORT="$2"
-    shift 2
-fi
+while true; do
+    case "$1" in
+        --port) PORT="$2"; shift 2 ;;
+        --) shift; break ;;
+        *) usage ;;
+    esac
+done
 
 # Complain if there are leftover arguments
 [[ $# -eq 0 ]] || usage
@@ -75,4 +78,6 @@ else
     unset DISPLAY_NUM
 fi
 
+# OPTS is a space-separated word list from the options file, so splitting is intended
+# shellcheck disable=SC2086
 exec weston --backend=vnc --modules=systemd-notify.so --port="${PORT}" ${OPTS}
