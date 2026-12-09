@@ -47,13 +47,14 @@ describe 'weston::vnc_server' do
                                'After' => ['syslog.target', 'network.target', 'systemd-user-sessions.service', 'remote-fs.target'],
                              })
             .with_service_entry({
-                                  'Type' => 'notify',
-                                  'User'           => '%I',
-                                  'PAMName'        => 'login',
-                                  'Environment'    => 'XDG_SESSION_TYPE=wayland',
-                                  'ExecStart'      => '/usr/libexec/weston-vnc',
-                                  'StandardOutput' => 'journal',
-                                  'StandardError'  => 'journal',
+                                  'Type'             => 'notify',
+                                  'User'             => '%I',
+                                  'PAMName'          => 'login',
+                                  'Environment'      => 'XDG_SESSION_TYPE=wayland',
+                                  'WorkingDirectory' => '~',
+                                  'ExecStart'        => '/usr/libexec/weston-vnc',
+                                  'StandardOutput'   => 'journal',
+                                  'StandardError'    => 'journal',
                                 })
             .with_install_entry({ 'WantedBy' => 'multi-user.target', })
         }
@@ -66,11 +67,12 @@ describe 'weston::vnc_server' do
                                'Description' => 'Remote desktop service (VNC) with Weston',
                              })
             .with_service_entry({
-                                  'Type' => 'notify',
-                                  'Environment'    => 'XDG_SESSION_TYPE=wayland',
-                                  'ExecStart'      => '/usr/libexec/weston-vnc --port %I',
-                                  'StandardOutput' => 'journal',
-                                  'StandardError'  => 'journal',
+                                  'Type'             => 'notify',
+                                  'Environment'      => 'XDG_SESSION_TYPE=wayland',
+                                  'WorkingDirectory' => '~',
+                                  'ExecStart'        => '/usr/libexec/weston-vnc --port %I',
+                                  'StandardOutput'   => 'journal',
+                                  'StandardError'    => 'journal',
                                 })
             .with_install_entry({ 'WantedBy' => 'default.target', })
         }
@@ -186,24 +188,26 @@ describe 'weston::vnc_server' do
           is_expected.to contain_systemd__manage_unit('system weston vnc unit')
             .with_name('systemd_template_startswith@.path')
             .with_service_entry({
-                                  'Type' => 'notify',
-                                  'User'           => '%I',
-                                  'PAMName'        => 'login',
-                                  'Environment'    => 'XDG_SESSION_TYPE=wayland',
-                                  'ExecStart'      => '/vnc_start_script',
-                                  'StandardOutput' => 'journal',
-                                  'StandardError'  => 'journal',
+                                  'Type'             => 'notify',
+                                  'User'             => '%I',
+                                  'PAMName'          => 'login',
+                                  'Environment'      => 'XDG_SESSION_TYPE=wayland',
+                                  'WorkingDirectory' => '~',
+                                  'ExecStart'        => '/vnc_start_script',
+                                  'StandardOutput'   => 'journal',
+                                  'StandardError'    => 'journal',
                                 })
         }
         it {
           is_expected.to contain_systemd__manage_unit('user weston vnc unit')
             .with_name('systemd_user_template_startswith@.socket')
             .with_service_entry({
-                                  'Type' => 'notify',
-                                  'Environment'    => 'XDG_SESSION_TYPE=wayland',
-                                  'ExecStart'      => '/vnc_start_script --port %I',
-                                  'StandardOutput' => 'journal',
-                                  'StandardError'  => 'journal',
+                                  'Type'             => 'notify',
+                                  'Environment'      => 'XDG_SESSION_TYPE=wayland',
+                                  'WorkingDirectory' => '~',
+                                  'ExecStart'        => '/vnc_start_script --port %I',
+                                  'StandardOutput'   => 'journal',
+                                  'StandardError'    => 'journal',
                                 })
         }
         it {
@@ -223,7 +227,7 @@ describe 'weston::vnc_server' do
             .with_mode('3456')
         }
         it {
-          is_expected.to contain_concat__fragment('polkit_header')
+          is_expected.to contain_concat__fragment('weston_polkit_header')
         }
         it {
           is_expected.to contain_concat__fragment('polkit entry for user vnc service')
